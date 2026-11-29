@@ -1,0 +1,26 @@
+{
+  "format": "luu-judgment-head/1",
+  "about": "The newest record of each chain of this judgment when this file was committed, named by its fingerprint (the SHA-256 of the record under RFC 8785). From the time GitHub records for this commit, a record named here cannot be replaced without the replacement showing: its fingerprint would differ from the one in this file. The daily root in daily-seals/ covers the same records once their day is sealed.",
+  "demo": "ai-compute",
+  "publishedAt": "2026-11-29T09:44:40.424Z",
+  "trigger": "changes",
+  "heads": [
+    {
+      "artifactType": "judgment_state",
+      "sequence": 47,
+      "contentHash": "1313e8b0656d50550abba0d9bdef34cf1014865d4a658a8e64cc6d5f2a4b1a05",
+      "recordedAt": "2026-11-28T23:45:01.252Z"
+    },
+    {
+      "artifactType": "judgment_change",
+      "sequence": 97,
+      "contentHash": "e47965278cc516efec1cd1492dcaf98adb25caf9a620dc7c98896978b1edf9d8",
+      "recordedAt": "2026-11-29T09:41:48.740Z"
+    }
+  ],
+  "check": {
+    "states": "https://leadershipunderuncertainty.org/api/v1/public/judgment/ai-compute/states",
+    "changes": "https://leadershipunderuncertainty.org/api/v1/public/judgment/ai-compute/changes",
+    "proof": "https://leadershipunderuncertainty.org/api/public/forecast-integrity-proof?contentHash=<contentHash>"
+  }
+}
