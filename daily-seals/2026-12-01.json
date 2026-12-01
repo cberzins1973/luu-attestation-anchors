@@ -1,0 +1,102 @@
+{
+  "about": {
+    "version": "1.1",
+    "system": "Leadership Under Uncertainty — Forecast Integrity",
+    "description": "The daily Merkle root over the records sealed in this tree: forecasts, judgment records and other project records, each a SHA-256 fingerprint. Only the root and the shape of the tree are published here, never a record's content.",
+    "verificationUrl": "https://leadershipunderuncertainty.org/credibility"
+  },
+  "dateKey": "2026-12-01",
+  "rootHash": "e32c12e4412e460c53214973fed4e6b33b41eddb96b2bce441a04460f20f8777",
+  "leafCount": 137,
+  "sealedAt": "2026-12-01T23:59:04.610Z",
+  "previousDayRootHash": "4bd93d9faa31a4a4d81cb5329cee5c1a62dc94736f02f0db52be5bf24b951a53",
+  "chain": {
+    "version": 2,
+    "previousSealDateKey": "2026-11-30",
+    "gapDays": 0
+  },
+  "summary": {
+    "recordsSealed": 137,
+    "treeDepth": 9
+  },
+  "judgmentHeads": [
+    {
+      "demo": "ai-compute",
+      "artifactType": "judgment_state",
+      "sequence": 50,
+      "contentHash": "aa5a8d4b2e6fd8247559e92996af0d1c830c374533b70ec8eba09abd29c31c22"
+    },
+    {
+      "demo": "ai-compute",
+      "artifactType": "judgment_change",
+      "sequence": 103,
+      "contentHash": "3406e341b2c18b07fa3ba9443ac64c5f7832823f002b6d6718da14aa75c267e2"
+    },
+    {
+      "demo": "ai-compute-v2",
+      "artifactType": "judgment_state",
+      "sequence": 47,
+      "contentHash": "4e20b99e69057ae1571739e6e041364b835c4af9f5333fcc4dd78eb870aa9cb4"
+    },
+    {
+      "demo": "ai-compute-v2",
+      "artifactType": "judgment_change",
+      "sequence": 85,
+      "contentHash": "5952f7f9b5aee8185b8eb33d5e71e6dc7a9c99c0a5bdb626e1aa42dd933b24a2"
+    },
+    {
+      "demo": "cohere",
+      "artifactType": "judgment_state",
+      "sequence": 49,
+      "contentHash": "59e229cf9fd5bbff9e3c2c66855f5f8561db794b58a06ed32f6c3d6ef695f597"
+    },
+    {
+      "demo": "cohere",
+      "artifactType": "judgment_change",
+      "sequence": 192,
+      "contentHash": "dd98d9254d085274eaa468acb57a32863f3c970cfa8c7c0d8fcf660181dccec8"
+    },
+    {
+      "demo": "cohere-v2",
+      "artifactType": "judgment_state",
+      "sequence": 47,
+      "contentHash": "5f1ba2ce880515d61d8c3829d58e5294e61ead786e4912778bae1ccb224552b6"
+    },
+    {
+      "demo": "cohere-v2",
+      "artifactType": "judgment_change",
+      "sequence": 141,
+      "contentHash": "6d208efc363f0ceca6fba4700ee3f9b898c21d433867dda719a7d2a89a5bfa6c"
+    },
+    {
+      "demo": "microsoft",
+      "artifactType": "judgment_state",
+      "sequence": 49,
+      "contentHash": "18257f56da7459271660b41713c8601d5b7922417f9a06c07a7cec1114bea4fa"
+    },
+    {
+      "demo": "microsoft",
+      "artifactType": "judgment_change",
+      "sequence": 109,
+      "contentHash": "120b5e3f8f393f95f982b0bd7d038c9a3c5df757a75c7e6df4e8c862ceb2dbfd"
+    },
+    {
+      "demo": "microsoft-v2",
+      "artifactType": "judgment_state",
+      "sequence": 47,
+      "contentHash": "65c22dd7a17c48461d40ca5739569bd7714c6b1a5ee86c1f9fb9a507ae449260"
+    },
+    {
+      "demo": "microsoft-v2",
+      "artifactType": "judgment_change",
+      "sequence": 87,
+      "contentHash": "4556d1fb80967f9b6cd451a727de517a1cbc2cdb4f8d2208ce96a5f8be7f272a"
+    }
+  ],
+  "verification": {
+    "algorithm": "SHA-256",
+    "treeType": "Merkle Binary Tree",
+    "pairHashingOrder": "sorted-concatenation",
+    "apiEndpoint": "https://leadershipunderuncertainty.org/api/public/forecast-integrity-proof"
+  }
+}
