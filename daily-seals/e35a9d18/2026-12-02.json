@@ -1,0 +1,28 @@
+{
+  "about": {
+    "version": "1.1",
+    "system": "Leadership Under Uncertainty — Forecast Integrity",
+    "description": "The daily Merkle root over the records sealed in this tree: forecasts, judgment records and other project records, each a SHA-256 fingerprint. Only the root and the shape of the tree are published here, never a record's content.",
+    "verificationUrl": "https://leadershipunderuncertainty.org/credibility"
+  },
+  "dateKey": "2026-12-02",
+  "rootHash": "19c59db1e1fd0c70fcf6a0ea48c49c2d33747e4acc5ae15b115e0fe1e0c66fa3",
+  "leafCount": 4,
+  "sealedAt": "2026-12-02T23:56:14.960Z",
+  "previousDayRootHash": "982ecc39afb2298863ec9bde83f5b707279597755c954112feab934926333382",
+  "chain": {
+    "version": 2,
+    "previousSealDateKey": "2026-12-01",
+    "gapDays": 0
+  },
+  "summary": {
+    "recordsSealed": 4,
+    "treeDepth": 3
+  },
+  "verification": {
+    "algorithm": "SHA-256",
+    "treeType": "Merkle Binary Tree",
+    "pairHashingOrder": "sorted-concatenation",
+    "apiEndpoint": "https://leadershipunderuncertainty.org/api/public/forecast-integrity-proof"
+  }
+}
