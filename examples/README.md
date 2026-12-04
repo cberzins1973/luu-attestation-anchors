@@ -5,11 +5,12 @@ trusting LUU**, without making any network calls, on any machine with Node 18+.
 
 ## Files
 
-| File               | Purpose                                                                                                                                                                                                   |
-| ------------------ | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `sample-seal.json` | A real-format seal you can use to test the verifier. The `rootHash` is for illustration; it doesn't correspond to a real evidence pack.                                                                   |
-| `walk-chain.mjs`   | Walks every `YYYY-MM-DD.json` seal in a directory and checks each seal's link against the chain as it stood when that seal was made — declared gaps pass, undeclared ones break. Zero deps, zero network. |
+| File                   | Purpose                                                                                                                                                                                                                                                                                                          |
+| ---------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `sample-seal.json`     | A real-format seal you can use to test the verifier. The `rootHash` is for illustration; it doesn't correspond to a real evidence pack.                                                                                                                                                                          |
+| `walk-chain.mjs`       | Walks every `YYYY-MM-DD.json` seal in a directory and checks each seal's link against the chain as it stood when that seal was made — declared gaps pass, undeclared ones break. Zero deps, zero network.                                                                                                        |
 | `verify-inclusion.mjs` | Checks that one record is included under a root published here: re-hashes the record, folds its proof, fetches the root from this repository at the named commit, and reads GitHub's push time. Zero dependencies, Node 18+. The repository name is fixed in the script, never read from the file being checked. |
+| `verify-signature.mjs` | Checks the signature file beside a daily file (`YYYY-MM-DD.sig.json`): every signature in it must verify over the daily file's exact bytes, and each key's fingerprint is compared with the ones you give. The hash-based signature needs Node 24 or later. On an older Node the script says it was not checked. |
 
 ## Walk a chain
 
@@ -92,6 +93,13 @@ language. The contract:
 1. **Canonical JSON** — JSON keys sorted alphabetically at every depth, no
    whitespace, `Date` instances serialized as ISO 8601 strings.
 2. **Leaf hash** — `sha256(canonicalJson(artifact))`.
+
+Steps 3 to 5 depend on the seal's tree version, which the seal file states in
+`verification.treeVersion` and a proof states in `treeVersion`. A file or proof
+without the field is version 1.
+
+Version 1:
+
 3. **Pair hash** — sort the two child hashes lexicographically as hex strings,
    concatenate, and SHA-256 the result. Proofs are therefore symmetric — you
    don't need to know which child was on the left.
@@ -101,5 +109,23 @@ language. The contract:
    at each step, hash the current value with the next sibling using the pair-hash
    rule, until the result equals the recorded `rootHash`.
 
-The algorithm is standard SHA-256 + sorted-concatenation Merkle. There's nothing
-proprietary and nothing you have to take on trust.
+Version 2 (RFC 6962, section 2.1):
+
+3. **Leaf and node hashes.** A leaf is the SHA-256 of the byte `00` followed by
+   the 32 raw bytes of the hash from step 2. A node is the SHA-256 of the
+   byte `01` followed by the 32 bytes of its left child and the 32 bytes of its
+   right child. Nothing is sorted.
+4. **Tree shape.** A tree of n leaves splits at the largest power of two below
+   n. The left part is a full tree of that size and the right part holds the
+   rest. No leaf is duplicated. A tree of one leaf has that leaf's hash as its
+   root.
+5. **Merkle proof.** The proof carries `leafPosition` (the leaf's index),
+   `treeSize` and the sibling hashes from leaf to root. Fold them with the
+   inclusion check of RFC 9162, section 2.1.3.2, where the index and the size
+   decide at each step whether the sibling goes on the left or the right. The
+   result must equal the recorded `rootHash`, and `treeSize` must equal the
+   seal file's `leafCount`.
+
+The version 1 algorithm is standard SHA-256 with sorted concatenation, and the
+version 2 algorithm is the one Certificate Transparency logs use. There's
+nothing proprietary and nothing you have to take on trust.

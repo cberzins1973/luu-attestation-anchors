@@ -33,6 +33,11 @@
  *   wrong root, a declared predecessor that is not here, a miscounted gap, a
  *   malformed `chain` block, or a legacy-format seal made after a v2 one.
  *
+ *   TREE VERSION. Separately from the `chain` block, each file states the
+ *   Merkle construction of its tree in `verification.treeVersion` (absent means
+ *   version 1, see the README). Within one chain a version 1 tree made after a
+ *   version 2 tree is a BREAK, and so is a version that is neither 1 nor 2.
+ *
  *   ONE pinned historical anomaly is accepted and printed (KNOWN_ANOMALIES
  *   below), matched by its exact root. Nothing else is excused.
  *
@@ -89,6 +94,13 @@ function previousDateKey(dateKey) {
 }
 function short(h) {
   return typeof h === "string" && h ? `${h.slice(0, 12)}…` : "null";
+}
+
+/** 1 or 2, or null for a declared version that is neither. Absent = 1. */
+function readTreeVersion(value) {
+  if (value === undefined || value === null) return 1;
+  if (value === 1 || value === 2) return value;
+  return null;
 }
 
 /** { kind: "absent" } | { kind: "v2", decl } | { kind: "malformed", reason } */
@@ -150,6 +162,7 @@ for (const name of names) {
     sealedAtMs: Date.parse(s.sealedAt),
     leafCount: s.leafCount,
     chain: s.chain ?? null,
+    treeVersion: s.verification?.treeVersion,
   });
 }
 const byDate = new Map(seals.map((s) => [s.dateKey, s]));
@@ -199,8 +212,23 @@ seals.forEach((s, idx) => {
   }
 
   const read = readChain(s.chain);
+  const treeVersion = readTreeVersion(s.treeVersion);
   if (read.kind === "malformed") {
     fail("seal_chain_declaration_malformed", read.reason);
+  } else if (treeVersion === null) {
+    fail(
+      "seal_chain_tree_version_unsupported",
+      `unsupported tree version ${String(s.treeVersion)}`,
+    );
+  } else if (
+    treeVersion === 1 &&
+    atSealTime &&
+    readTreeVersion(atSealTime.treeVersion) === 2
+  ) {
+    fail(
+      "seal_chain_tree_v1_after_v2",
+      `version 1 tree made after the version 2 tree of ${atSealTime.dateKey}`,
+    );
   } else if (read.kind === "v2") {
     const { decl } = read;
     if (decl.previousSealDateKey === null) {

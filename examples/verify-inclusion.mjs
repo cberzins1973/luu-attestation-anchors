@@ -30,9 +30,31 @@ export function canonicalizeJcs(v) {
 export const recipeOf = (content) =>
   content?._identity?.hashRecipe === "jcs_v1" ? "jcs_v1" : "v1_forecast";
 export const sha256Hex = (text) => createHash("sha256").update(text, "utf8").digest("hex");
-// each pair is sorted, concatenated as hex text and hashed
+// tree version 1: each pair is sorted, concatenated as hex text and hashed
 export const fold = (leaf, siblings) =>
   siblings.reduce((node, s) => sha256Hex([node, s].sort().join("")), leaf);
+
+// tree version 2 (RFC 6962): leaf = sha256(00 || leaf bytes), node = sha256(01 || left || right)
+const HEX64 = /^[0-9a-f]{64}$/;
+const sha256Bytes = (...parts) => createHash("sha256").update(Buffer.concat(parts)).digest("hex");
+const raw = (h) => Buffer.from(h, "hex");
+// the fold of RFC 9162 section 2.1.3.2: fails if the index is altered or the size does not fit; null = no root
+export function foldV2(leaf, leafIndex, treeSize, auditPath) {
+  if (![leaf, ...auditPath].every((h) => typeof h === "string" && HEX64.test(h))) return null;
+  if (!Number.isSafeInteger(leafIndex) || !Number.isSafeInteger(treeSize) || leafIndex < 0 || leafIndex >= treeSize) return null;
+  let fn = leafIndex, sn = treeSize - 1, r = sha256Bytes(Buffer.from([0]), raw(leaf));
+  for (const p of auditPath) {
+    if (sn === 0) return null;
+    if (fn % 2 === 1 || fn === sn) {
+      r = sha256Bytes(Buffer.from([1]), raw(p), raw(r));
+      while (fn % 2 === 0 && fn !== 0) { fn = Math.floor(fn / 2); sn = Math.floor(sn / 2); }
+    } else r = sha256Bytes(Buffer.from([1]), raw(r), raw(p));
+    fn = Math.floor(fn / 2); sn = Math.floor(sn / 2);
+  }
+  return sn === 0 ? r : null;
+}
+// the tree version a proof or an anchor file declares: absent is 1, anything but 1 or 2 is refused
+export const treeVersionOf = (v) => (v === undefined || v === null ? 1 : v === 1 || v === 2 ? v : null);
 
 const short = (h) => `${h.slice(0, 8)}…${h.slice(-4)}`;
 const yes = (b) => (b ? "yes" : "no");
@@ -82,8 +104,13 @@ export async function main(path, { fetch: f = globalThis.fetch, log = console.lo
   log(`1 canonical bytes (${recipe}): ${Buffer.byteLength(bytes, "utf8")}`);
   const leaf = sha256Hex(bytes);
   log(`2 sha256 ${short(leaf)} matches proof leaf: ${yes(leaf === contentHash)}`);
-  const root = fold(leaf, proof.siblingHashes);
-  log(`3 folded root ${short(root)} (${proof.siblingHashes.length} steps)`);
+  const version = treeVersionOf(proof.treeVersion);
+  if (version === null) {
+    log(`RESULT: not checked. The proof names tree version ${JSON.stringify(proof.treeVersion)}, which this script does not know.`);
+    return 1;
+  }
+  const root = version === 2 ? foldV2(leaf, proof.leafPosition, proof.treeSize, proof.siblingHashes) : fold(leaf, proof.siblingHashes);
+  log(`3 folded root ${root ? short(root) : "none (the proof does not fit its index and tree size)"} (${proof.siblingHashes.length} steps, tree version ${version})`);
   const url = `https://raw.githubusercontent.com/${ANCHORS_REPO}/${anchor.commitSha}/${anchor.filePath}`;
   try {
     published = await get(f, url);
@@ -94,8 +121,15 @@ export async function main(path, { fetch: f = globalThis.fetch, log = console.lo
   const rootOk = root === published.rootHash && published.rootHash === seal.rootHash && published.dateKey === seal.dateKey;
   log(`4 published root at ${anchor.commitSha.slice(0, 8)} ${anchor.filePath}: ${short(String(published.rootHash))} match: ${yes(rootOk)}`);
   const depth = published.summary?.treeDepth;
-  const shapeOk = proof.siblingHashes.length === depth - 1 && published.leafCount === seal.leafCount;
-  log(`5 proof length ${proof.siblingHashes.length} = treeDepth ${depth} - 1: ${yes(shapeOk)}`);
+  // the proof must be of the construction GitHub publishes for this seal
+  const publishedVersion = treeVersionOf(published.verification?.treeVersion);
+  const versionOk = publishedVersion === version;
+  // version 2 folds by index and size in step 3; the size named must be the published leaf count
+  const shapeOk = versionOk && published.leafCount === seal.leafCount &&
+    (version === 2 ? proof.treeSize === published.leafCount : proof.siblingHashes.length === depth - 1);
+  if (!versionOk) log(`5 the proof is tree version ${version} but the published seal is version ${publishedVersion}: no`);
+  else if (version === 2) log(`5 proof tree size ${proof.treeSize} = published leafCount ${published.leafCount}: ${yes(shapeOk)}`);
+  else log(`5 proof length ${proof.siblingHashes.length} = treeDepth ${depth} - 1: ${yes(shapeOk)}`);
   if (!(leaf === contentHash && rootOk && shapeOk)) {
     log("RESULT: not included. The record as given does not reach the published root.");
     return 1;

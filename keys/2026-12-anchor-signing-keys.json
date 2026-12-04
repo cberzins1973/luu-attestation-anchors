@@ -1,0 +1,22 @@
+{
+  "format": "luu-anchor-keys/1",
+  "about": "The public keys that sign the daily files in this repository from December 2026. A signature file (YYYY-MM-DD.sig.json) names the key behind each signature by the fingerprints below. The same fingerprints are published on the programme's credibility page, outside this repository, and that page is the one to compare against.",
+  "publishedAt": "2026-12-04",
+  "credibilityPage": "https://leadershipunderuncertainty.org/credibility",
+  "keys": [
+    {
+      "keyId": "luu-anchors-2026-12-slh-dsa",
+      "algorithm": "SLH-DSA-SHA2-128s",
+      "publicKeySha256": "9d56c0b6d9661ecca56b2c414df7361a0f2eac4a2733f602e1ce547f03612c76",
+      "inUseFrom": "2026-12-04",
+      "publicKeyPem": "-----BEGIN PUBLIC KEY-----\nMDAwCwYJYIZIAWUDBAMUAyEAi2J7n0RR7J7EYu7Kh5wVOGVCwteU1KiNYOljGzhj\n/3Y=\n-----END PUBLIC KEY-----\n"
+    },
+    {
+      "keyId": "luu-anchors-2026-12-ed25519",
+      "algorithm": "Ed25519",
+      "publicKeySha256": "5f22af2421bcce245b10338e8ee20ccf019ecfcbfc0531a16fb4fc34ba6c51e8",
+      "inUseFrom": "2026-12-04",
+      "publicKeyPem": "-----BEGIN PUBLIC KEY-----\nMCowBQYDK2VwAyEAY8twyyU2JloEemIv1jR24u8i8Qd9AeEgl6qnid5Kero=\n-----END PUBLIC KEY-----\n"
+    }
+  ]
+}
