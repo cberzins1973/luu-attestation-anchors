@@ -1,0 +1,26 @@
+{
+  "format": "luu-judgment-head/1",
+  "about": "The newest record of each chain of this judgment when this file was committed, named by its fingerprint (the SHA-256 of the record under RFC 8785). From the time GitHub records for this commit, a record named here cannot be replaced without the replacement showing: its fingerprint would differ from the one in this file. The daily root in daily-seals/ covers the same records once their day is sealed.",
+  "demo": "cohere-v2",
+  "publishedAt": "2026-12-07T12:25:18.516Z",
+  "trigger": "changes",
+  "heads": [
+    {
+      "artifactType": "judgment_state",
+      "sequence": 52,
+      "contentHash": "1a636ce70ed32dac22b813558ad5cf88cfa70819f4212b321ca914e98805c3ce",
+      "recordedAt": "2026-12-07T00:01:35.858Z"
+    },
+    {
+      "artifactType": "judgment_change",
+      "sequence": 157,
+      "contentHash": "5bbb4d4229354a5574517b923ac782d9651e5478f966091fbbdd123f45ee1aa0",
+      "recordedAt": "2026-12-07T12:11:57.604Z"
+    }
+  ],
+  "check": {
+    "states": "https://rederoom.ai/api/v1/public/judgment/cohere-v2/states",
+    "changes": "https://rederoom.ai/api/v1/public/judgment/cohere-v2/changes",
+    "proof": "https://rederoom.ai/api/public/forecast-integrity-proof?contentHash=<contentHash>"
+  }
+}
