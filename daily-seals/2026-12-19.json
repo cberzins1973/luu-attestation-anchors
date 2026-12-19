@@ -1,0 +1,114 @@
+{
+  "about": {
+    "version": "1.3",
+    "system": "Leadership Under Uncertainty — Forecast Integrity",
+    "description": "The daily Merkle root over the records sealed in this tree: forecasts, judgment records and other project records, each a SHA-256 fingerprint. Only the root and the shape of the tree are published here, never a record's content.",
+    "verificationUrl": "https://rederoom.ai/credibility",
+    "companions": "When present: <date>.sig.json beside this file holds signatures over its exact bytes, and timestamps/<path of this file>.ots is an OpenTimestamps proof tying those bytes to a Bitcoin block."
+  },
+  "dateKey": "2026-12-19",
+  "rootHash": "fe4c555e9abbe4c2ccbfb773b32e8ec1387dd80dd252ea53783cae5975e552cf",
+  "leafCount": 85,
+  "sealedAt": "2026-12-19T00:01:19.352Z",
+  "previousDayRootHash": "dbd29bd411e89b1c032523c15986b7026190f585178312415ee74b6fc510c56c",
+  "chain": {
+    "version": 2,
+    "previousSealDateKey": "2026-12-18",
+    "gapDays": 0
+  },
+  "summary": {
+    "recordsSealed": 85,
+    "treeDepth": 8,
+    "recordsByKind": {
+      "baseline_forecast": 11,
+      "engine_gate_verdict": 1,
+      "forecast": 10,
+      "judgment_change": 19,
+      "judgment_state": 6,
+      "reader_call_shadow": 38
+    }
+  },
+  "judgmentHeads": [
+    {
+      "demo": "ai-compute",
+      "artifactType": "judgment_state",
+      "sequence": 67,
+      "contentHash": "c8c77bf641b03a50d3083ac4e5ffba7a5c1a409787d0d07ef53db0563f844a6a"
+    },
+    {
+      "demo": "ai-compute",
+      "artifactType": "judgment_change",
+      "sequence": 133,
+      "contentHash": "25e3a9ed1d67caf5fb46d0886f81c9de5733b551894c8cef2b74b6ceb31b7236"
+    },
+    {
+      "demo": "ai-compute-v2",
+      "artifactType": "judgment_state",
+      "sequence": 64,
+      "contentHash": "f2bb8b220cb638f2be9a665aff8477ff28c3ad02088ecf0eb689466ec43f67e1"
+    },
+    {
+      "demo": "ai-compute-v2",
+      "artifactType": "judgment_change",
+      "sequence": 115,
+      "contentHash": "9d6c45af8c9ee7b8a47895369a30cc5c06380e0df8606b2ff7ed0c0dfa5c15b0"
+    },
+    {
+      "demo": "cohere",
+      "artifactType": "judgment_state",
+      "sequence": 66,
+      "contentHash": "b032a456724bf4f020b462038836d13d9ec23759f72d8c9bea3911fcd1a35e97"
+    },
+    {
+      "demo": "cohere",
+      "artifactType": "judgment_change",
+      "sequence": 266,
+      "contentHash": "36235ca5981793f8f5fb8a4118da92376306dd3e8ecf71c36c85531ae4fcab2a"
+    },
+    {
+      "demo": "cohere-v2",
+      "artifactType": "judgment_state",
+      "sequence": 64,
+      "contentHash": "a288ade01f1a9a6158f6ae82f71758d3715848bc1c6e06946dcaee72cc64cf0a"
+    },
+    {
+      "demo": "cohere-v2",
+      "artifactType": "judgment_change",
+      "sequence": 205,
+      "contentHash": "23ee01877faa9aadc85a11b0ac7b7ade8c1dbe6d4ff2d7795101367350235771"
+    },
+    {
+      "demo": "microsoft",
+      "artifactType": "judgment_state",
+      "sequence": 66,
+      "contentHash": "6697d0376532bc437631d5729d3ee489c16f0584f8c86602d37e4e9077b6619c"
+    },
+    {
+      "demo": "microsoft",
+      "artifactType": "judgment_change",
+      "sequence": 149,
+      "contentHash": "5a72d2d45d6276a948dc6a3bbee5037fc3f91d5c9a494bddf145b646bb1c1a8b"
+    },
+    {
+      "demo": "microsoft-v2",
+      "artifactType": "judgment_state",
+      "sequence": 64,
+      "contentHash": "3dcfa2f4d7ed24a02185e66835c434362604283c9c477a60a55d6ccf1e84e7c6"
+    },
+    {
+      "demo": "microsoft-v2",
+      "artifactType": "judgment_change",
+      "sequence": 122,
+      "contentHash": "3d24ec8cb586ce41a3e6ed791c9e80c24b0dbd1856e0545ec65abc513ce17bcb"
+    }
+  ],
+  "verification": {
+    "algorithm": "SHA-256",
+    "treeType": "Merkle Binary Tree",
+    "treeVersion": 2,
+    "pairHashingOrder": "rfc6962",
+    "leafPrefix": "00",
+    "nodePrefix": "01",
+    "apiEndpoint": "https://rederoom.ai/api/public/forecast-integrity-proof"
+  }
+}
