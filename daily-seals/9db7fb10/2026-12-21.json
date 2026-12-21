@@ -1,0 +1,32 @@
+{
+  "about": {
+    "version": "1.3",
+    "system": "Leadership Under Uncertainty — Forecast Integrity",
+    "description": "The daily Merkle root over the records sealed in this tree: forecasts, judgment records and other project records, each a SHA-256 fingerprint. Only the root and the shape of the tree are published here, never a record's content.",
+    "verificationUrl": "https://rederoom.ai/credibility",
+    "companions": "When present: <date>.sig.json beside this file holds signatures over its exact bytes, and timestamps/<path of this file>.ots is an OpenTimestamps proof tying those bytes to a Bitcoin block."
+  },
+  "dateKey": "2026-12-21",
+  "rootHash": "e3449a266e5bbf47e23ec2bdd04f1ff08dc8723440b89c873e32ce8eae445204",
+  "leafCount": 11,
+  "sealedAt": "2026-12-21T23:59:13.463Z",
+  "previousDayRootHash": "dcfe2ff833341102947bcb4a69f72c7f758ac77da69b05895b3fe786ba71b51c",
+  "chain": {
+    "version": 2,
+    "previousSealDateKey": "2026-12-20",
+    "gapDays": 0
+  },
+  "summary": {
+    "recordsSealed": 11,
+    "treeDepth": 5
+  },
+  "verification": {
+    "algorithm": "SHA-256",
+    "treeType": "Merkle Binary Tree",
+    "treeVersion": 2,
+    "pairHashingOrder": "rfc6962",
+    "leafPrefix": "00",
+    "nodePrefix": "01",
+    "apiEndpoint": "https://rederoom.ai/api/public/forecast-integrity-proof"
+  }
+}
