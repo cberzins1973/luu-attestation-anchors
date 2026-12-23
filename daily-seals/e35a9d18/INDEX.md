@@ -6,6 +6,7 @@ This repository contains cryptographic timestamps for AI decision-logging and fo
 
 | Date | Root Hash | Artifacts | Link |
 |------|-----------|-----------|------|
+| 2026-12-23 | `c9c7d6868a0244af...` | 7 | [View](2026-12-23.json) |
 | 2026-12-22 | `58207a36d301a8e7...` | 6 | [View](2026-12-22.json) |
 | 2026-12-21 | `4ccd4147798596b6...` | 5 | [View](2026-12-21.json) |
 | 2026-12-20 | `558b6222f3119d2d...` | 20 | [View](2026-12-20.json) |
