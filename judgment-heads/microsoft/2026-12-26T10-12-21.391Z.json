@@ -1,0 +1,26 @@
+{
+  "format": "luu-judgment-head/1",
+  "about": "The newest record of each chain of this judgment when this file was committed, named by its fingerprint (the SHA-256 of the record under RFC 8785). From the time GitHub records for this commit, a record named here cannot be replaced without the replacement showing: its fingerprint would differ from the one in this file. The daily root in daily-seals/ covers the same records once their day is sealed.",
+  "demo": "microsoft",
+  "publishedAt": "2026-12-26T10:12:21.391Z",
+  "trigger": "changes",
+  "heads": [
+    {
+      "artifactType": "judgment_state",
+      "sequence": 73,
+      "contentHash": "671e433c923ca9738f6bd0fe3f91c9574351f6b7bebf914d0ae0e2cc245ede14",
+      "recordedAt": "2026-12-25T23:47:01.565Z"
+    },
+    {
+      "artifactType": "judgment_change",
+      "sequence": 166,
+      "contentHash": "bfd86e51a8cc7ee52f374b7455a8cb6031b9b6cc6f08585f8a3f8dccb2f847bc",
+      "recordedAt": "2026-12-26T10:10:01.705Z"
+    }
+  ],
+  "check": {
+    "states": "https://rederoom.ai/api/v1/public/judgment/microsoft/states",
+    "changes": "https://rederoom.ai/api/v1/public/judgment/microsoft/changes",
+    "proof": "https://rederoom.ai/api/public/forecast-integrity-proof?contentHash=<contentHash>"
+  }
+}
